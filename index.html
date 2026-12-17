@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BONGOTIPS — Code za Betslip, Tipsters na Vifurushi</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & GLOSSY OBSIDIAN THEME (EMBEDDED IN SINGLE FILE)
+           ===================================================================== */
+        :root {
+            --bg-obsidian: #0b0d14;
+            --bg-card: #141824;
+            --bg-card-alt: #1a2030;
+            --bg-elevated: #22293e;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --purple: #8b5cf6;
+            --purple-bright: #a78bfa;
+            --purple-deep: #6d28d9;
+            --emerald: #10b981;
+            --emerald-bright: #34d399;
+            --emerald-dark: #059669;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-purple: rgba(139, 92, 246, 0.44);
+            --border-emerald: rgba(16, 185, 129, 0.44);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-full: 9999px;
+            --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.48);
+            --shadow-purple: 0 0 28px rgba(139, 92, 246, 0.24);
+            --shadow-emerald: 0 0 28px rgba(16, 185, 129, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-obsidian);
+            background-image:
+                radial-gradient(circle at 10% 6%, rgba(139, 92, 246, 0.18), transparent 42%),
+                radial-gradient(circle at 90% 14%, rgba(16, 185, 129, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 88%, rgba(109, 40, 217, 0.12), transparent 52%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-bottom: 86px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           2. HEADER & NAVIGATION
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(11, 13, 20, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 74px;
+            padding: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            background: linear-gradient(90deg, #ffffff 0%, var(--purple-bright) 52%, var(--emerald-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-pill-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 4px;
+            border-radius: var(--radius-full);
+        }
+
+        .nav-link-pill {
+            padding: 7px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-pill:hover {
+            color: #ffffff;
+            background: rgba(139, 92, 246, 0.22);
+        }
+
+        @media (max-width: 680px) {
+            .nav-pill-group {
+                display: none;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .vip-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(139, 92, 246, 0.16));
+            border: 1px solid var(--border-emerald);
+            color: var(--emerald-bright);
+            font-size: 12px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 800;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--emerald) 100%);
+            color: #061018;
+            box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.36);
+            transform: translateY(-1px);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, var(--emerald-bright) 0%, var(--emerald) 100%);
+            color: #041810;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple-bright) 0%, var(--purple) 100%);
+            color: #0d071c;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+        }
+
+        .btn-ghost {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--border-purple);
+            background: var(--bg-card-alt);
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-danger {
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+        }
+
+        /* =====================================================================
+           3. HERO & CIRCULAR COUNTDOWN TIMER ("DUARA LA MUDA")
+           ===================================================================== */
+        .hero-section {
+            padding: 26px 0 16px;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(20, 24, 36, 0.96) 0%, rgba(26, 32, 48, 0.94) 62%, rgba(16, 185, 129, 0.11) 100%);
+            border: 1px solid var(--border-purple);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-card), var(--shadow-purple);
+            display: grid;
+            grid-template-columns: 1.35fr 0.92fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 840px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(139, 92, 246, 0.18);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            color: var(--purple-bright);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-heading {
+            font-size: clamp(24px, 4vw, 35px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .hero-heading .accent-emerald {
+            color: var(--emerald-bright);
+        }
+
+        .hero-heading .accent-purple {
+            color: var(--purple-bright);
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 18px;
+            max-width: 600px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Circular Countdown Panel ("Duara la Muda") */
+        .countdown-panel {
+            background: rgba(11, 13, 20, 0.78);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .countdown-ring-wrap {
+            position: relative;
+            width: 102px;
+            height: 102px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-ring-svg {
+            width: 102px;
+            height: 102px;
+            transform: rotate(-90deg);
+        }
+
+        .countdown-ring-bg {
+            fill: none;
+            stroke: rgba(148, 163, 184, 0.16);
+            stroke-width: 7;
+        }
+
+        .countdown-ring-fg {
+            fill: none;
+            stroke: url(#bongotipsRingGrad);
+            stroke-width: 7;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s linear;
+        }
+
+        .countdown-ring-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .countdown-ring-pct {
+            font-size: 15px;
+            font-weight: 900;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-ring-sub {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--emerald-bright);
+        }
+
+        /* =====================================================================
+           4. SECTIONS, BOOKING CODES ("CODE ZA LEO") & TIPSTERS
+           ===================================================================== */
+        .page-section {
+            padding: 22px 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 960px) {
+            .cards-grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 620px) {
+            .cards-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Booking Code Toolbar & Cards (Strictly Booking Codes - No Team/Match Fields) */
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%);
+            border-color: var(--purple-bright);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 290px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            padding: 9px 15px;
+            font-size: 13px;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--emerald-bright);
+        }
+
+        .code-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .code-card:hover {
+            border-color: var(--border-purple);
+            transform: translateY(-2px);
+        }
+
+        .code-card.vip-card {
+            border-color: rgba(139, 92, 246, 0.45);
+        }
+
+        .code-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-bookmaker {
+            background: rgba(139, 92, 246, 0.18);
+            color: var(--purple-bright);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+        }
+
+        .badge-free {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--emerald-bright);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .badge-vip {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(245, 158, 11, 0.22));
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .badge-won {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-bright);
+        }
+
+        .badge-lost {
+            background: rgba(244, 63, 94, 0.2);
+            color: #fda4af;
+        }
+
+        .badge-subiri {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fcd34d;
+        }
+
+        .booking-code-box {
+            background: var(--bg-obsidian);
+            border: 1px dashed rgba(16, 185, 129, 0.48);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .booking-code-value {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--emerald-bright);
+            word-break: break-all;
+        }
+
+        .odds-pill {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .code-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .vip-lock-overlay {
+            background: rgba(11, 13, 20, 0.88);
+            border: 1px solid rgba(139, 92, 246, 0.42);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tipsters Cards (Photo + Circular Rate Gauge + Live History) */
+        .tipster-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tipster-card:hover {
+            border-color: var(--border-emerald);
+            transform: translateY(-2px);
+        }
+
+        .tipster-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .tipster-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .tipster-photo {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 2px solid var(--purple-bright);
+            background: var(--bg-elevated);
+            flex-shrink: 0;
+        }
+
+        .tipster-fallback-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--purple), var(--emerald));
+            color: #071018;
+            font-weight: 900;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tipster-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tipster-focus {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rate-ring-wrap {
+            position: relative;
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rate-ring-svg {
+            width: 54px;
+            height: 54px;
+            transform: rotate(-90deg);
+        }
+
+        .rate-ring-bg {
+            fill: none;
+            stroke: rgba(148, 163, 184, 0.16);
+            stroke-width: 4.5;
+        }
+
+        .rate-ring-fg {
+            fill: none;
+            stroke: var(--emerald-bright);
+            stroke-width: 4.5;
+            stroke-linecap: round;
+        }
+
+        .rate-ring-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.05;
+        }
+
+        .rate-ring-sub {
+            font-size: 8px;
+            color: var(--emerald-bright);
+            text-transform: uppercase;
+        }
+
+        .tipster-history-box {
+            background: var(--bg-obsidian);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+
+        .tipster-history-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .history-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .history-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .history-pill.won {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--emerald-bright);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .history-pill.lost {
+            background: rgba(244, 63, 94, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+
+        .history-pill.subiri {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* =====================================================================
+           5. VIFURUSHI (SIKU, WIKI, MWEZI)
+           ===================================================================== */
+        .pkg-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .pkg-card.featured {
+            border-color: var(--emerald);
+            box-shadow: var(--shadow-card), var(--shadow-emerald);
+        }
+
+        .pkg-duration {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--purple-bright);
+        }
+
+        .pkg-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        .pkg-price {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--emerald-bright);
+            margin: 8px 0;
+        }
+
+        .pkg-price span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .pkg-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           6. MODALS, ADMIN DASHBOARD & WHATSAPP SUPPORT
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(5, 7, 12, 0.84);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-purple);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+            position: relative;
+        }
+
+        .modal-card.admin-wide {
+            max-width: 880px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-full);
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+            background: rgba(244, 63, 94, 0.25);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-obsidian);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--purple-bright);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .admin-tab {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-obsidian);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .admin-tab.active {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--purple) 100%);
+            color: #061018;
+            border-color: transparent;
+        }
+
+        .admin-box {
+            background: var(--bg-obsidian);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .admin-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Celebration Animation on Registration */
+        .celebrate-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(139, 92, 246, 0.24));
+            border: 1px solid var(--emerald-bright);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: center;
+            animation: celebratePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes celebratePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.84) translateY(8px);
+            }
+            65% {
+                transform: scale(1.03) translateY(-2px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            z-index: 80;
+            pointer-events: none;
+            animation: confettiDrop 1.55s ease-out forwards;
+        }
+
+        @keyframes confettiDrop {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(86vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 84px;
+            right: 16px;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+        }
+
+        .toast-item {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-purple);
+            border-left: 4px solid var(--emerald-bright);
+            color: #ffffff;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            animation: toastEnter 0.25s ease-out;
+        }
+
+        @keyframes toastEnter {
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* WhatsApp Support & Footer */
+        .wa-float-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, #25d366 0%, #10b981 100%);
+            color: #051c10;
+            font-size: 13px;
+            font-weight: 900;
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .wa-float-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(37, 211, 102, 0.5);
+        }
+
+        @media (max-width: 520px) {
+            .wa-float-btn .wa-label {
+                display: none;
+            }
+            .wa-float-btn {
+                padding: 13px;
+            }
+        }
+
+        .site-footer {
+            margin-top: 32px;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(10, 12, 18, 0.88);
+            padding: 20px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-lock-trigger {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+        }
+
+        .admin-lock-trigger:hover {
+            color: var(--purple-bright);
+            border-color: var(--border-purple);
+        }
+    </style>
+</head>
+<body>
+    <!-- Shared SVG Gradient Defs -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="bongotipsRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         1. HEADER & NAVIGATION
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-wrap">
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-label="BONGOTIPS Logo">
+                    <path d="M32 4L54 13V30C54 44.5 44.6 55.9 32 60C19.4 55.9 10 44.5 10 30V13L32 4Z" fill="#141824" stroke="url(#bongotipsHeaderGrad)" stroke-width="3.2" />
+                    <defs>
+                        <linearGradient id="bongotipsHeaderGrad" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8b5cf6" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="33" r="11" fill="#1c2234" stroke="#a78bfa" stroke-width="2" />
+                    <polygon points="32,26 37,30 35,36 29,36 27,30" fill="#8b5cf6" opacity="0.85" />
+                    <path d="M18 42L28 33L34 38L47 23" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="40,23 47,23 47,30" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                    <div class="brand-title">BONGOTIPS</div>
+                    <div class="brand-sub">Code za Betslip &amp; Tipsters</div>
+                </div>
+            </a>
+
+            <nav class="nav-pill-group" aria-label="Urambazaji">
+                <a href="#codes-section" class="nav-link-pill">Code za Leo</a>
+                <a href="#tipsters-section" class="nav-link-pill">Tipsters</a>
+                <a href="#packages-section" class="nav-link-pill">Vifurushi</a>
+            </nav>
+
+            <div class="header-actions">
+                <div id="header-vip-pill" class="vip-status-pill hidden" title="Muda wako wa VIP uliobaki">
+                    <span>VIP:</span>
+                    <span id="header-vip-time">00:00:00</span>
+                </div>
+
+                <button type="button" id="auth-open-btn" class="btn btn-primary btn-sm" onclick="openAuthModal('login')">
+                    Jisajili / Ingia
+                </button>
+
+                <button type="button" id="user-logout-btn" class="btn btn-ghost btn-sm hidden" onclick="logoutUser()">
+                    Toka
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO & CIRCULAR COUNTDOWN TIMER ("DUARA LA MUDA")
+         ===================================================================== -->
+    <section id="top" class="hero-section">
+        <div class="container">
+            <div class="hero-card">
+                <div>
+                    <div class="hero-badge">⚡ Code za Betslip • BetPawa • SportPesa</div>
+                    <h1 class="hero-heading">
+                        Pata <span class="accent-emerald">Code za Betslip</span> na <span class="accent-purple">Tipsters</span> Waliothibitishwa
+                    </h1>
+                    <p class="hero-desc">
+                        Chagua kifurushi cha <strong>Siku</strong>, <strong>Wiki</strong>, au <strong>Mwezi</strong> kufungua code za VIP, nakili code kwa mguso mmoja, na ufuatilie kiwango cha mafanikio cha kila tipster.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#codes-section" class="btn btn-emerald">Angalia Code za Leo</a>
+                        <a href="#packages-section" class="btn btn-purple">Chagua Kifurushi</a>
+                        <button type="button" class="btn btn-ghost" onclick="openAuthModal('register')">Jisajili Sasa</button>
+                    </div>
+                </div>
+
+                <!-- Circular Countdown Timer ("Duara la Muda") -->
+                <div class="countdown-panel">
+                    <div class="countdown-ring-wrap">
+                        <svg class="countdown-ring-svg" viewBox="0 0 110 110">
+                            <circle class="countdown-ring-bg" cx="55" cy="55" r="45" />
+                            <circle id="hero-ring-circle" class="countdown-ring-fg" cx="55" cy="55" r="45" stroke-dasharray="282.74" stroke-dashoffset="282.74" />
+                        </svg>
+                        <div class="countdown-ring-center">
+                            <span id="hero-ring-pct" class="countdown-ring-pct">0%</span>
+                            <span class="countdown-ring-sub">Duara</span>
+                        </div>
+                    </div>
+                    <div style="min-width:0; flex:1;">
+                        <div id="hero-sub-package" style="font-size:12px; font-weight:800; color:var(--purple-bright); text-transform:uppercase;">
+                            Hakuna Kifurushi Hai
+                        </div>
+                        <div id="hero-sub-timer" style="font-size:18px; font-weight:900; color:#ffffff; margin:3px 0; font-variant-numeric:tabular-nums;">
+                            0s 00m 00d 00s
+                        </div>
+                        <div id="hero-sub-note" style="font-size:12px; color:var(--text-muted);">
+                            Washa kifurushi cha Siku, Wiki au Mwezi ili kuona muda uliobaki.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CODE ZA LEO (BOOKING CODES ONLY - NO TEAM/MATCH FIELDS)
+         ===================================================================== -->
+    <section id="codes-section" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🎟️ Code za Leo</h2>
+                    <p class="section-subtitle">Code za BetPawa, SportPesa, SportyBet na 1xBet — nakili code na weka mkeka wako.</p>
+                </div>
+            </div>
+
+            <div class="toolbar-row">
+                <div class="filter-tabs" role="tablist" aria-label="Chuja code za betslip">
+                    <button type="button" class="filter-tab active" data-filter="ALL" onclick="setCodeFilter('ALL')">Zote</button>
+                    <button type="button" class="filter-tab" data-filter="FREE" onclick="setCodeFilter('FREE')">Bure</button>
+                    <button type="button" class="filter-tab" data-filter="VIP" onclick="setCodeFilter('VIP')">VIP</button>
+                    <button type="button" class="filter-tab" data-filter="WON" onclick="setCodeFilter('WON')">WON</button>
+                    <button type="button" class="filter-tab" data-filter="LOST" onclick="setCodeFilter('LOST')">LOST</button>
+                    <button type="button" class="filter-tab" data-filter="SUBIRI" onclick="setCodeFilter('SUBIRI')">SUBIRI</button>
+                </div>
+
+                <input
+                    type="search"
+                    id="code-search-input"
+                    class="search-input"
+                    placeholder="Tafuta code au kampuni..."
+                    oninput="renderBookingCodes()"
+                />
+            </div>
+
+            <div id="codes-grid" class="cards-grid-3"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TIPSTERS SECTION (PHOTO + CIRCULAR RATE GAUGE + LIVE HISTORY)
+         ===================================================================== -->
+    <section id="tipsters-section" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🎯 Tipsters</h2>
+                    <p class="section-subtitle">Kiwango cha mafanikio (rate %) na historia ya matokeo ya WON / LOST / SUBIRI kwa kila tipster.</p>
+                </div>
+            </div>
+            <div id="tipsters-grid" class="cards-grid-3"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. VIFURUSHI (SIKU, WIKI, MWEZI)
+         ===================================================================== -->
+    <section id="packages-section" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">💎 Vifurushi</h2>
+                    <p class="section-subtitle">Chagua kifurushi cha Siku, Wiki au Mwezi kufungua code zote za VIP na kuwasha duara la muda.</p>
+                </div>
+            </div>
+            <div id="packages-grid" class="cards-grid-3"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FOOTER & WHATSAPP SUPPORT
+         ===================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <div style="font-weight:900; font-size:15px; color:#ffffff;">BONGOTIPS</div>
+                <div style="font-size:12px; color:var(--text-muted);">Code za Betslip • Tipsters • Vifurushi vya Siku, Wiki na Mwezi</div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <a id="footer-wa-link" href="https://wa.me/255700000000" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:800; color:#34d399;">
+                    WhatsApp Support
+                </a>
+                <span style="font-size:12px; color:var(--text-muted);">© <span id="footer-year"></span></span>
+                <button type="button" class="admin-lock-trigger" title="Admin" aria-label="Admin" onclick="openAdminModal()">🔒</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Support Button -->
+    <a id="floating-wa-btn" href="https://wa.me/255700000000" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="WhatsApp Support">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.6-.37.8-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+        </svg>
+        <span class="wa-label">WhatsApp Support</span>
+    </a>
+
+    <!-- =====================================================================
+         7. USER REGISTRATION & LOGIN MODAL (NAMBA YA SIMU + PASSWORD)
+         ===================================================================== -->
+    <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="auth-modal-title" class="modal-title">Akaunti ya BONGOTIPS</h3>
+                <button type="button" class="close-btn" onclick="closeAuthModal()" aria-label="Funga">×</button>
+            </div>
+
+            <div id="celebrate-box" class="celebrate-banner hidden">
+                <div style="font-size:22px;">🎉✨</div>
+                <div style="font-size:15px; font-weight:900; color:#34d399; margin-top:4px;">Hongera! Usajili Umekamilika</div>
+                <div style="font-size:12px; color:#f8fafc; margin-top:2px;">Karibu BONGOTIPS. Chagua kifurushi ili kufungua code za VIP.</div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <button type="button" id="tab-register-btn" class="btn btn-emerald btn-sm" style="flex:1;" onclick="switchAuthMode('register')">Jisajili</button>
+                <button type="button" id="tab-login-btn" class="btn btn-ghost btn-sm" style="flex:1;" onclick="switchAuthMode('login')">Ingia</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="auth-phone">Namba ya Simu</label>
+                    <input type="tel" id="auth-phone" class="form-control" placeholder="Mfano: 0712345678" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="auth-password">Nenosiri (Password)</label>
+                    <input type="password" id="auth-password" class="form-control" placeholder="Weka nenosiri lako" required />
+                </div>
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width:100%;">Kamilisha Usajili</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         8. PACKAGE PAYMENT & ACTIVATION MODAL
+         ===================================================================== -->
+    <div id="package-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pkg-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="pkg-modal-title" class="modal-title">Malipo ya Kifurushi</h3>
+                <button type="button" class="close-btn" onclick="closePackageModal()" aria-label="Funga">×</button>
+            </div>
+
+            <div style="background:var(--bg-obsidian); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; margin-bottom:14px;">
+                <div id="pkg-modal-name" style="font-size:16px; font-weight:900; color:#ffffff;">Kifurushi</div>
+                <div id="pkg-modal-price" style="font-size:22px; font-weight:900; color:var(--emerald-bright); margin:4px 0;">TZS 0</div>
+                <div id="pkg-modal-duration" style="font-size:12px; color:var(--text-muted);">Muda: -</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="pkg-user-phone">Namba Yako ya Simu</label>
+                <input type="tel" id="pkg-user-phone" class="form-control" placeholder="Mfano: 0712345678" />
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a id="pkg-pay-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;">
+                    Fungua Link ya Malipo
+                </a>
+                <button type="button" class="btn btn-purple" style="width:100%;" onclick="activateSelectedPackageForUser()">
+                    Washa Kifurushi &amp; Duara la Muda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         9. DISCREET ADMIN DASHBOARD MODAL (PIN: 7262)
+         ===================================================================== -->
+    <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="modal-card admin-wide">
+            <div class="modal-header">
+                <h3 id="admin-modal-title" class="modal-title">Admin Dashboard — BONGOTIPS</h3>
+                <button type="button" class="close-btn" onclick="closeAdminModal()" aria-label="Funga">×</button>
+            </div>
+
+            <!-- PIN Gate -->
+            <div id="admin-pin-gate" style="max-width:360px; margin:16px auto; text-align:center;">
+                <div style="font-size:14px; font-weight:800; margin-bottom:10px; color:var(--text-secondary);">Ingiza PIN ya Admin</div>
+                <form onsubmit="verifyAdminPin(event)">
+                    <input type="password" id="admin-pin-input" class="form-control" placeholder="Weka PIN" style="text-align:center; font-size:18px; letter-spacing:0.25em; margin-bottom:12px;" required />
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Fungua Admin</button>
+                </form>
+            </div>
+
+            <!-- Authenticated Admin Workspace -->
+            <div id="admin-workspace" class="hidden">
+                <div class="admin-tabs">
+                    <button type="button" class="admin-tab active" data-admintab="tipsters" onclick="switchAdminTab('tipsters')">Tipsters</button>
+                    <button type="button" class="admin-tab" data-admintab="codes" onclick="switchAdminTab('codes')">Code za Betslip</button>
+                    <button type="button" class="admin-tab" data-admintab="packages" onclick="switchAdminTab('packages')">Vifurushi &amp; Link</button>
+                    <button type="button" class="admin-tab" data-admintab="users" onclick="switchAdminTab('users')">Watumiaji</button>
+                </div>
+
+                <!-- Tab 1: Tipsters -->
+                <div id="admin-tab-tipsters" class="admin-panel">
+                    <form class="admin-box" onsubmit="saveTipster(event)">
+                        <input type="hidden" id="adm-tipster-id" />
+                        <div style="font-size:13px; font-weight:800; color:var(--purple-bright); margin-bottom:10px;">Ongeza / Hariri Tipster</div>
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label class="form-label" for="adm-tipster-name">Jina la Tipster</label>
+                                <input type="text" id="adm-tipster-name" class="form-control" placeholder="Jina la tipster" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-tipster-photo">Link ya Picha</label>
+                                <input type="url" id="adm-tipster-photo" class="form-control" placeholder="https://..." />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-tipster-rate">Rate (%)</label>
+                                <input type="number" id="adm-tipster-rate" class="form-control" min="0" max="100" placeholder="0 - 100" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="adm-tipster-focus">Utaalam / Kampuni</label>
+                            <input type="text" id="adm-tipster-focus" class="form-control" placeholder="Mfano: BetPawa & SportPesa" />
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="submit" class="btn btn-emerald btn-sm">Hifadhi Tipster</button>
+                            <button type="button" class="btn btn-ghost btn-sm" onclick="resetTipsterForm()">Futa Fomu</button>
+                        </div>
+                    </form>
+
+                    <div id="admin-tipsters-list"></div>
+                </div>
+
+                <!-- Tab 2: Code za Betslip -->
+                <div id="admin-tab-codes" class="admin-panel hidden">
+                    <form class="admin-box" onsubmit="saveBookingCode(event)">
+                        <input type="hidden" id="adm-code-id" />
+                        <div style="font-size:13px; font-weight:800; color:var(--emerald-bright); margin-bottom:10px;">Ongeza / Hariri Code ya Betslip</div>
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-bookmaker">Kampuni (Bookmaker)</label>
+                                <input type="text" id="adm-code-bookmaker" class="form-control" placeholder="BetPawa / SportPesa" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-value">Code ya Betslip</label>
+                                <input type="text" id="adm-code-value" class="form-control" placeholder="Weka code" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-odds">Odds</label>
+                                <input type="text" id="adm-code-odds" class="form-control" placeholder="Mfano: 2.85" required />
+                            </div>
+                        </div>
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-tipster">Tipster</label>
+                                <select id="adm-code-tipster" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-tier">VIP / Bure</label>
+                                <select id="adm-code-tier" class="form-control">
+                                    <option value="FREE">Bure (FREE)</option>
+                                    <option value="VIP">VIP</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-code-status">Hali ya Code</label>
+                                <select id="adm-code-status" class="form-control">
+                                    <option value="SUBIRI">SUBIRI</option>
+                                    <option value="WON">WON</option>
+                                    <option value="LOST">LOST</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="submit" class="btn btn-primary btn-sm">Hifadhi Code</button>
+                            <button type="button" class="btn btn-ghost btn-sm" onclick="resetCodeForm()">Futa Fomu</button>
+                        </div>
+                    </form>
+
+                    <div id="admin-codes-list"></div>
+                </div>
+
+                <!-- Tab 3: Vifurushi & Link + WhatsApp Support -->
+                <div id="admin-tab-packages" class="admin-panel hidden">
+                    <form class="admin-box" onsubmit="savePackagesConfig(event)">
+                        <div style="font-size:13px; font-weight:800; color:var(--purple-bright); margin-bottom:10px;">
+                            Master Payment Link &amp; Link za Vifurushi (Siku, Wiki, Mwezi)
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="adm-master-link">Master Payment Link (Inafanya kazi kwenye vifurushi vyote visivyo na link maalum)</label>
+                            <input type="url" id="adm-master-link" class="form-control" placeholder="https://..." />
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="admin-box" style="margin-bottom:0;">
+                                <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Siku (Masaa 24)</div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-daily-price">Bei (TZS)</label>
+                                    <input type="number" id="adm-daily-price" class="form-control" min="0" required />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-daily-link">Link Maalum ya Siku</label>
+                                    <input type="url" id="adm-daily-link" class="form-control" placeholder="https://..." />
+                                </div>
+                            </div>
+
+                            <div class="admin-box" style="margin-bottom:0;">
+                                <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Wiki (Siku 7)</div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-weekly-price">Bei (TZS)</label>
+                                    <input type="number" id="adm-weekly-price" class="form-control" min="0" required />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-weekly-link">Link Maalum ya Wiki</label>
+                                    <input type="url" id="adm-weekly-link" class="form-control" placeholder="https://..." />
+                                </div>
+                            </div>
+
+                            <div class="admin-box" style="margin-bottom:0;">
+                                <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Mwezi (Siku 30)</div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-monthly-price">Bei (TZS)</label>
+                                    <input type="number" id="adm-monthly-price" class="form-control" min="0" required />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="adm-monthly-link">Link Maalum ya Mwezi</label>
+                                    <input type="url" id="adm-monthly-link" class="form-control" placeholder="https://..." />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="font-size:13px; font-weight:800; color:#34d399; margin:14px 0 8px;">WhatsApp Support</div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="adm-wa-phone">Namba ya WhatsApp</label>
+                                <input type="text" id="adm-wa-phone" class="form-control" placeholder="Mfano: 255712345678" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="adm-wa-msg">Ujumbe wa Mwanzo</label>
+                                <input type="text" id="adm-wa-msg" class="form-control" placeholder="Habari BONGOTIPS, nahitaji msaada." />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-emerald btn-sm">Hifadhi Mipangilio</button>
+                    </form>
+                </div>
+
+                <!-- Tab 4: Watumiaji -->
+                <div id="admin-tab-users" class="admin-panel hidden">
+                    <div class="admin-box">
+                        <div style="font-size:13px; font-weight:800; color:var(--emerald-bright); margin-bottom:8px;">
+                            Watumiaji Waliojisajili &amp; Muda Uliobaki
+                        </div>
+                        <div id="admin-users-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         10. APPLICATION JAVASCRIPT (SINGLE CLEAN SCRIPT BLOCK)
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            const DB_URL = "https://bongo-tamu-default-rtdb.firebaseio.com/bongotips";
+            const LOCAL_CACHE_KEY = "bongotips_clean_cache_v1";
+            const SESSION_PHONE_KEY = "bongotips_active_phone_v1";
+            const ADMIN_PIN = "7262";
+
+            const PACKAGES_META = {
+                daily: { key: "daily", name: "Kifurushi cha Siku", short: "Siku", durationText: "Masaa 24", ms: 24 * 60 * 60 * 1000 },
+                weekly: { key: "weekly", name: "Kifurushi cha Wiki", short: "Wiki", durationText: "Siku 7", ms: 7 * 24 * 60 * 60 * 1000 },
+                monthly: { key: "monthly", name: "Kifurushi cha Mwezi", short: "Mwezi", durationText: "Siku 30", ms: 30 * 24 * 60 * 60 * 1000 }
+            };
+
+            let state = {
+                tipsters: [],
+                codes: [],
+                packages: {
+                    masterPaymentLink: "",
+                    daily: { price: 1500, paymentLink: "" },
+                    weekly: { price: 5000, paymentLink: "" },
+                    monthly: { price: 15000, paymentLink: "" },
+                    whatsappPhone: "255700000000",
+                    whatsappMessage: "Habari BONGOTIPS, nahitaji msaada."
+                },
+                users: {}
+            };
+
+            let activeFilter = "ALL";
+            let currentUserPhone = localStorage.getItem(SESSION_PHONE_KEY) || "";
+            let authMode = "register";
+            let selectedPkgKey = "daily";
+            let adminUnlocked = false;
+            let activeAdminTab = "tipsters";
+
+            /* -----------------------------------------------------------------
+               HELPERS
+               ----------------------------------------------------------------- */
+            function normalizePhone(raw) {
+                const digits = String(raw || "").replace(/[^0-9]/g, "");
+                if (!digits) return "";
+                if (digits.startsWith("0") && digits.length >= 10) {
+                    return "255" + digits.slice(1);
+                }
+                return digits;
+            }
+
+            function formatDisplayPhone(phone) {
+                const clean = normalizePhone(phone);
+                if (!clean) return "";
+                return clean.startsWith("255") ? "0" + clean.slice(3) : clean;
+            }
+
+            function formatTzs(val) {
+                return "TZS " + Number(val || 0).toLocaleString("en-US");
+            }
+
+            function formatDateShort(ts) {
+                if (!ts) return "-";
+                try {
+                    return new Date(ts).toLocaleDateString("sw-TZ", { day: "2-digit", month: "short", year: "numeric" });
+                } catch (_e) {
+                    return "-";
+                }
+            }
+
+            function getInitials(name) {
+                const parts = String(name || "BT").trim().split(/\s+/);
+                return parts.slice(0, 2).map((p) => p[0] || "").join("").toUpperCase() || "BT";
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function escapeAttr(str) {
+                return escapeHtml(str).replace(/'/g, "&#39;");
+            }
+
+            function escapeJs(str) {
+                return String(str == null ? "" : str)
+                    .replace(/\\/g, "\\\\")
+                    .replace(/'/g, "\\'")
+                    .replace(/"/g, '\\"');
+            }
+
+            function showToast(msg) {
+                const container = document.getElementById("toast-container");
+                if (!container) return;
+                const el = document.createElement("div");
+                el.className = "toast-item";
+                el.textContent = msg;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = "0";
+                    el.style.transform = "translateX(14px)";
+                    el.style.transition = "all 0.25s ease";
+                    setTimeout(() => el.remove(), 260);
+                }, 3000);
+            }
+
+            /* -----------------------------------------------------------------
+               CELEBRATION ANIMATION & WEB AUDIO API CHIME ON REGISTRATION
+               ----------------------------------------------------------------- */
+            function playRegistrationChime() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const freqs = [523.25, 659.25, 783.99, 1046.5];
+                    freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.08);
+                        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + idx * 0.08 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.08 + 0.28);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + idx * 0.08);
+                        osc.stop(ctx.currentTime + idx * 0.08 + 0.3);
+                    });
+                } catch (_err) {
+                    // Ignore audio restriction errors
+                }
+            }
+
+            function runRegistrationCelebration() {
+                playRegistrationChime();
+                const banner = document.getElementById("celebrate-box");
+                if (banner) banner.classList.remove("hidden");
+
+                const palette = ["#8b5cf6", "#34d399", "#f59e0b", "#a78bfa", "#10b981"];
+                for (let i = 0; i < 24; i++) {
+                    const piece = document.createElement("div");
+                    piece.className = "confetti-piece";
+                    piece.style.left = Math.round(Math.random() * 96) + "vw";
+                    piece.style.backgroundColor = palette[i % palette.length];
+                    piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 1900);
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               LOCAL STORAGE FALLBACK & SILENT FIREBASE SYNC
+               ----------------------------------------------------------------- */
+            function saveToLocal() {
+                try {
+                    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+                } catch (_err) {
+                    // Ignore storage write error
+                }
+            }
+
+            function loadFromLocal() {
+                try {
+                    const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        state.tipsters = Array.isArray(parsed.tipsters) ? parsed.tipsters : [];
+                        state.codes = Array.isArray(parsed.codes) ? parsed.codes : [];
+                        if (parsed.packages && typeof parsed.packages === "object") {
+                            state.packages = {
+                                ...state.packages,
+                                ...parsed.packages,
+                                daily: { ...state.packages.daily, ...(parsed.packages.daily || {}) },
+                                weekly: { ...state.packages.weekly, ...(parsed.packages.weekly || {}) },
+                                monthly: { ...state.packages.monthly, ...(parsed.packages.monthly || {}) }
+                            };
+                        }
+                        if (parsed.users && typeof parsed.users === "object") {
+                            state.users = parsed.users;
+                        }
+                    }
+                } catch (_err) {
+                    // Start clean on parse failure
+                }
+            }
+
+            async function syncRemotePath(path, payload) {
+                saveToLocal();
+                try {
+                    await fetch(`${DB_URL}/${path}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (_err) {
+                    // Silent sync: never interrupt user
+                }
+            }
+
+            async function syncRemoteSilent() {
+                try {
+                    const resp = await fetch(`${DB_URL}.json`, { cache: "no-store" });
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    if (!data || typeof data !== "object") return;
+
+                    if (Array.isArray(data.tipsters)) {
+                        state.tipsters = data.tipsters;
+                    } else if (data.tipsters && typeof data.tipsters === "object") {
+                        state.tipsters = Object.values(data.tipsters);
+                    }
+
+                    if (Array.isArray(data.codes)) {
+                        state.codes = data.codes;
+                    } else if (data.codes && typeof data.codes === "object") {
+                        state.codes = Object.values(data.codes);
+                    }
+
+                    if (data.packages && typeof data.packages === "object") {
+                        state.packages = {
+                            ...state.packages,
+                            ...data.packages,
+                            daily: { ...state.packages.daily, ...(data.packages.daily || {}) },
+                            weekly: { ...state.packages.weekly, ...(data.packages.weekly || {}) },
+                            monthly: { ...state.packages.monthly, ...(data.packages.monthly || {}) }
+                        };
+                    }
+
+                    if (data.users && typeof data.users === "object") {
+                        state.users = { ...state.users, ...data.users };
+                    }
+
+                    saveToLocal();
+                    renderAll();
+                } catch (_err) {
+                    // Silent background sync
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               SUBSCRIPTION & CIRCULAR COUNTDOWN ("DUARA LA MUDA")
+               ----------------------------------------------------------------- */
+            function getSubscriptionInfo(phone) {
+                const clean = normalizePhone(phone || currentUserPhone);
+                if (!clean || !state.users || !state.users[clean]) return null;
+                const sub = state.users[clean].subscription;
+                if (!sub || !sub.expiresAt) return null;
+                const remainingMs = sub.expiresAt - Date.now();
+                if (remainingMs <= 0) return null;
+                const meta = PACKAGES_META[sub.packageKey] || PACKAGES_META.daily;
+                const totalMs = sub.totalMs || meta.ms;
+                const pct = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+                return {
+                    ...sub,
+                    packageName: sub.packageName || meta.name,
+                    remainingMs,
+                    totalMs,
+                    pct
+                };
+            }
+
+            function isVipUnlocked() {
+                return Boolean(getSubscriptionInfo(currentUserPhone));
+            }
+
+            function formatDurationBreakdown(ms) {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+                const p = (n) => String(n).padStart(2, "0");
+                return {
+                    days,
+                    hours: p(hours),
+                    mins: p(mins),
+                    secs: p(secs),
+                    headerText: days > 0 ? `${days}d ${p(hours)}:${p(mins)}:${p(secs)}` : `${p(hours)}:${p(mins)}:${p(secs)}`,
+                    fullText: `${days}s ${p(hours)}m ${p(mins)}d ${p(secs)}s`
+                };
+            }
+
+            function updateCountdownDisplays() {
+                const sub = getSubscriptionInfo(currentUserPhone);
+                const headerPill = document.getElementById("header-vip-pill");
+                const headerTime = document.getElementById("header-vip-time");
+
+                const heroCircle = document.getElementById("hero-ring-circle");
+                const heroPct = document.getElementById("hero-ring-pct");
+                const heroPkg = document.getElementById("hero-sub-package");
+                const heroTimer = document.getElementById("hero-sub-timer");
+                const heroNote = document.getElementById("hero-sub-note");
+
+                const circumference = 282.74;
+
+                if (sub) {
+                    const parts = formatDurationBreakdown(sub.remainingMs);
+                    if (headerPill) headerPill.classList.remove("hidden");
+                    if (headerTime) headerTime.textContent = parts.headerText;
+
+                    if (heroCircle) {
+                        heroCircle.style.strokeDashoffset = String(circumference * (1 - sub.pct / 100));
+                    }
+                    if (heroPct) heroPct.textContent = Math.round(sub.pct) + "%";
+                    if (heroPkg) heroPkg.textContent = sub.packageName + " — Hai";
+                    if (heroTimer) heroTimer.textContent = parts.fullText;
+                    if (heroNote) heroNote.textContent = "Code zote za VIP zimefunguliwa kwa akaunti yako.";
+                } else {
+                    if (headerPill) headerPill.classList.add("hidden");
+                    if (heroCircle) heroCircle.style.strokeDashoffset = String(circumference);
+                    if (heroPct) heroPct.textContent = "0%";
+                    if (heroPkg) heroPkg.textContent = "Hakuna Kifurushi Hai";
+                    if (heroTimer) heroTimer.textContent = "0s 00m 00d 00s";
+                    if (heroNote) heroNote.textContent = "Washa kifurushi cha Siku, Wiki au Mwezi ili kuona muda uliobaki.";
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               RENDERERS: CODE ZA LEO (STRICTLY BOOKING CODES - NO TEAMS)
+               ----------------------------------------------------------------- */
+            function setCodeFilter(filterKey) {
+                activeFilter = filterKey;
+                document.querySelectorAll(".filter-tab").forEach((btn) => {
+                    btn.classList.toggle("active", btn.getAttribute("data-filter") === filterKey);
+                });
+                renderBookingCodes();
+            }
+
+            function renderBookingCodes() {
+                const grid = document.getElementById("codes-grid");
+                if (!grid) return;
+
+                const searchInput = document.getElementById("code-search-input");
+                const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+                const vipOpen = isVipUnlocked();
+
+                const list = state.codes.filter((c) => {
+                    const tier = (c.tier || "FREE").toUpperCase();
+                    const status = (c.status || "SUBIRI").toUpperCase();
+
+                    if (activeFilter === "FREE" && tier !== "FREE") return false;
+                    if (activeFilter === "VIP" && tier !== "VIP") return false;
+                    if (activeFilter === "WON" && status !== "WON") return false;
+                    if (activeFilter === "LOST" && status !== "LOST") return false;
+                    if (activeFilter === "SUBIRI" && status !== "SUBIRI") return false;
+
+                    if (q) {
+                        const tipster = state.tipsters.find((t) => t.id === c.tipsterId);
+                        const blob = `${c.bookmaker || ""} ${c.code || ""} ${tipster ? tipster.name : ""}`.toLowerCase();
+                        if (!blob.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                if (!list.length) {
+                    grid.innerHTML = `<div class="code-card"><div style="color:var(--text-muted); font-size:13px;">Hakuna code za betslip zilizowekwa bado.</div></div>`;
+                    return;
+                }
+
+                grid.innerHTML = list.map((c) => {
+                    const tier = (c.tier || "FREE").toUpperCase();
+                    const status = (c.status || "SUBIRI").toUpperCase();
+                    const tipster = state.tipsters.find((t) => t.id === c.tipsterId);
+                    const locked = tier === "VIP" && !vipOpen;
+
+                    const statusBadge = status === "WON"
+                        ? `<span class="badge badge-won">WON</span>`
+                        : status === "LOST"
+                            ? `<span class="badge badge-lost">LOST</span>`
+                            : `<span class="badge badge-subiri">SUBIRI</span>`;
+
+                    const tierBadge = tier === "VIP"
+                        ? `<span class="badge badge-vip">VIP</span>`
+                        : `<span class="badge badge-free">Bure</span>`;
+
+                    const bodyHtml = locked
+                        ? `
+                            <div class="vip-lock-overlay">
+                                <div style="font-size:13px; font-weight:800; color:#fde68a;">🔒 Code ya VIP</div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSection('packages-section')">Chagua Kifurushi</button>
+                            </div>
+                        `
+                        : `
+                            <div class="booking-code-box">
+                                <div class="booking-code-value">${escapeHtml(c.code)}</div>
+                                <button type="button" class="btn btn-emerald btn-sm" onclick="copyCode('${escapeJs(c.code)}')">Nakili</button>
+                            </div>
+                        `;
+
+                    return `
+                        <article class="code-card ${tier === "VIP" ? "vip-card" : ""}">
+                            <div>
+                                <div class="code-card-top">
+                                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                        <span class="badge badge-bookmaker">${escapeHtml(c.bookmaker || "BetPawa")}</span>
+                                        ${tierBadge}
+                                    </div>
+                                    <span class="odds-pill">Odds ${escapeHtml(c.odds || "1.00")}</span>
+                                </div>
+                                <div style="margin-top:12px;">
+                                    ${bodyHtml}
+                                </div>
+                            </div>
+                            <div class="code-meta-row">
+                                <span>Tipster: <strong>${escapeHtml(tipster ? tipster.name : "BONGOTIPS")}</strong></span>
+                                ${statusBadge}
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            function copyCode(codeText) {
+                const val = String(codeText || "");
+                if (!val) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(val).then(() => {
+                        showToast("Code imenakiliwa: " + val);
+                    }).catch(() => {
+                        copyFallback(val);
+                    });
+                } else {
+                    copyFallback(val);
+                }
+            }
+
+            function copyFallback(val) {
+                const ta = document.createElement("textarea");
+                ta.value = val;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Code imenakiliwa: " + val);
+                } catch (_e) {
+                    showToast("Code: " + val);
+                }
+                ta.remove();
+            }
+
+            function scrollToSection(id) {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+            }
+
+            /* -----------------------------------------------------------------
+               RENDERERS: TIPSTERS (PHOTO + RATE GAUGE + LIVE WON/LOST/SUBIRI)
+               ----------------------------------------------------------------- */
+            function renderTipsters() {
+                const grid = document.getElementById("tipsters-grid");
+                if (!grid) return;
+
+                if (!state.tipsters.length) {
+                    grid.innerHTML = `<div class="tipster-card"><div style="color:var(--text-muted); font-size:13px;">Hakuna tipster aliyeongezwa bado.</div></div>`;
+                    return;
+                }
+
+                const circumference = 125.66;
+
+                grid.innerHTML = state.tipsters.map((t) => {
+                    const rate = Math.max(0, Math.min(100, Number(t.rate || 0)));
+                    const dashOffset = circumference * (1 - rate / 100);
+                    const tipsterHistory = state.codes
+                        .filter((c) => c.tipsterId === t.id)
+                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                        .slice(0, 6);
+
+                    const avatarHtml = t.photo
+                        ? `<img src="${escapeAttr(t.photo)}" alt="${escapeAttr(t.name)}" class="tipster-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="tipster-fallback-avatar" style="display:none;">${escapeHtml(getInitials(t.name))}</div>`
+                        : `<div class="tipster-fallback-avatar">${escapeHtml(getInitials(t.name))}</div>`;
+
+                    const historyHtml = tipsterHistory.length
+                        ? tipsterHistory.map((item) => {
+                            const st = (item.status || "SUBIRI").toUpperCase();
+                            const cls = st === "WON" ? "won" : st === "LOST" ? "lost" : "subiri";
+                            return `<span class="history-pill ${cls}">${escapeHtml(item.code)} • ${st}</span>`;
+                        }).join("")
+                        : `<span style="font-size:12px; color:var(--text-muted);">Bado hakuna matokeo ya code.</span>`;
+
+                    return `
+                        <article class="tipster-card">
+                            <div class="tipster-top">
+                                <div class="tipster-profile">
+                                    ${avatarHtml}
+                                    <div style="min-width:0;">
+                                        <div class="tipster-name">${escapeHtml(t.name)}</div>
+                                        <div class="tipster-focus">${escapeHtml(t.focus || "Tipster")}</div>
+                                    </div>
+                                </div>
+                                <div class="rate-ring-wrap" title="Rate ${rate}%">
+                                    <svg class="rate-ring-svg" viewBox="0 0 48 48">
+                                        <circle class="rate-ring-bg" cx="24" cy="24" r="20" />
+                                        <circle class="rate-ring-fg" cx="24" cy="24" r="20" stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" />
+                                    </svg>
+                                    <div class="rate-ring-text">
+                                        <span>${rate}%</span>
+                                        <span class="rate-ring-sub">Rate</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tipster-history-box">
+                                <div class="tipster-history-title">
+                                    <span>Historia</span>
+                                    <span>${tipsterHistory.length}</span>
+                                </div>
+                                <div class="history-pills">
+                                    ${historyHtml}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            /* -----------------------------------------------------------------
+               RENDERERS: VIFURUSHI (SIKU, WIKI, MWEZI) & SMART PAYMENT LINKS
+               ----------------------------------------------------------------- */
+            function resolvePaymentLink(pkgKey) {
+                const specific = state.packages[pkgKey] && state.packages[pkgKey].paymentLink;
+                const master = state.packages.masterPaymentLink;
+                const chosen = (specific && specific.trim()) || (master && master.trim()) || "";
+                if (!chosen) return "";
+                return /^https?:\/\//i.test(chosen) ? chosen : "https://" + chosen;
+            }
+
+            function renderPackages() {
+                const grid = document.getElementById("packages-grid");
+                if (!grid) return;
+
+                const order = [
+                    { key: "daily", featured: false, bullets: ["Code za VIP za masaa 24", "Duara la muda la Siku", "Nakili code haraka"] },
+                    { key: "weekly", featured: true, bullets: ["Code za VIP za siku 7", "Duara la muda la Wiki", "Tipsters wote wamefunguliwa"] },
+                    { key: "monthly", featured: false, bullets: ["Code za VIP za siku 30", "Duara la muda la Mwezi", "Ufikiaji wa muda mrefu"] }
+                ];
+
+                grid.innerHTML = order.map((item) => {
+                    const meta = PACKAGES_META[item.key];
+                    const cfg = state.packages[item.key] || { price: 0 };
+                    return `
+                        <div class="pkg-card ${item.featured ? "featured" : ""}">
+                            <div>
+                                <div class="pkg-duration">${escapeHtml(meta.durationText)}</div>
+                                <div class="pkg-name">${escapeHtml(meta.name)}</div>
+                                <div class="pkg-price">${escapeHtml(formatTzs(cfg.price))} <span>/ ${escapeHtml(meta.short)}</span></div>
+                                <ul class="pkg-features">
+                                    ${item.bullets.map((b) => `<li>✓ ${escapeHtml(b)}</li>`).join("")}
+                                </ul>
+                            </div>
+                            <button type="button" class="btn ${item.featured ? "btn-emerald" : "btn-primary"}" style="width:100%;" onclick="openPackageModal('${item.key}')">
+                                Chagua ${escapeHtml(meta.short)}
+                            </button>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            function openPackageModal(pkgKey) {
+                selectedPkgKey = PACKAGES_META[pkgKey] ? pkgKey : "daily";
+                const meta = PACKAGES_META[selectedPkgKey];
+                const cfg = state.packages[selectedPkgKey] || { price: 0 };
+
+                document.getElementById("pkg-modal-name").textContent = meta.name;
+                document.getElementById("pkg-modal-price").textContent = formatTzs(cfg.price);
+                document.getElementById("pkg-modal-duration").textContent = "Muda: " + meta.durationText;
+
+                const phoneInput = document.getElementById("pkg-user-phone");
+                phoneInput.value = formatDisplayPhone(currentUserPhone);
+
+                const linkBtn = document.getElementById("pkg-pay-link-btn");
+                const resolved = resolvePaymentLink(selectedPkgKey);
+                if (resolved) {
+                    linkBtn.href = resolved;
+                    linkBtn.textContent = "Fungua Link ya Malipo";
+                } else {
+                    linkBtn.href = getWhatsAppHref();
+                    linkBtn.textContent = "Wasiliana WhatsApp Kufanya Malipo";
+                }
+
+                document.getElementById("package-modal").classList.remove("hidden");
+            }
+
+            function closePackageModal() {
+                document.getElementById("package-modal").classList.add("hidden");
+            }
+
+            function activateSelectedPackageForUser() {
+                const cleanPhone = normalizePhone(document.getElementById("pkg-user-phone").value);
+                if (!cleanPhone || cleanPhone.length < 9) {
+                    showToast("Weka namba sahihi ya simu.");
+                    return;
+                }
+
+                const meta = PACKAGES_META[selectedPkgKey] || PACKAGES_META.daily;
+                const now = Date.now();
+                const userRec = state.users[cleanPhone] || { phone: cleanPhone, password: "", createdAt: now };
+                const active = getSubscriptionInfo(cleanPhone);
+                const baseTime = active ? active.expiresAt : now;
+
+                userRec.subscription = {
+                    packageKey: meta.key,
+                    packageName: meta.name,
+                    totalMs: meta.ms,
+                    expiresAt: baseTime + meta.ms,
+                    updatedAt: now
+                };
+
+                state.users[cleanPhone] = userRec;
+                currentUserPhone = cleanPhone;
+                localStorage.setItem(SESSION_PHONE_KEY, cleanPhone);
+
+                syncRemotePath(`users/${cleanPhone}`, userRec);
+                updateAuthButtons();
+                updateCountdownDisplays();
+                renderBookingCodes();
+                if (adminUnlocked) renderAdminUsers();
+                closePackageModal();
+                showToast(`${meta.name} kimewashwa!`);
+            }
+
+            /* -----------------------------------------------------------------
+               WHATSAPP SUPPORT
+               ----------------------------------------------------------------- */
+            function getWhatsAppHref() {
+                const phone = normalizePhone(state.packages.whatsappPhone || "255700000000");
+                const msg = encodeURIComponent(state.packages.whatsappMessage || "Habari BONGOTIPS, nahitaji msaada.");
+                return `https://wa.me/${phone}?text=${msg}`;
+            }
+
+            function updateWhatsAppLinks() {
+                const href = getWhatsAppHref();
+                const floatBtn = document.getElementById("floating-wa-btn");
+                const footerLink = document.getElementById("footer-wa-link");
+                if (floatBtn) floatBtn.href = href;
+                if (footerLink) footerLink.href = href;
+            }
+
+            /* -----------------------------------------------------------------
+               USER REGISTRATION & LOGIN MODAL (PHONE + PASSWORD)
+               ----------------------------------------------------------------- */
+            function openAuthModal(mode) {
+                const banner = document.getElementById("celebrate-box");
+                if (banner) banner.classList.add("hidden");
+                switchAuthMode(mode || authMode);
+                document.getElementById("auth-modal").classList.remove("hidden");
+            }
+
+            function closeAuthModal() {
+                document.getElementById("auth-modal").classList.add("hidden");
+            }
+
+            function switchAuthMode(mode) {
+                authMode = mode === "login" ? "login" : "register";
+                const regBtn = document.getElementById("tab-register-btn");
+                const loginBtn = document.getElementById("tab-login-btn");
+                const submitBtn = document.getElementById("auth-submit-btn");
+
+                if (authMode === "register") {
+                    regBtn.className = "btn btn-emerald btn-sm";
+                    loginBtn.className = "btn btn-ghost btn-sm";
+                    submitBtn.textContent = "Kamilisha Usajili";
+                } else {
+                    loginBtn.className = "btn btn-purple btn-sm";
+                    regBtn.className = "btn btn-ghost btn-sm";
+                    submitBtn.textContent = "Ingia Kwenye Akaunti";
+                }
+            }
+
+            function handleAuthSubmit(event) {
+                event.preventDefault();
+                const cleanPhone = normalizePhone(document.getElementById("auth-phone").value);
+                const password = document.getElementById("auth-password").value.trim();
+
+                if (!cleanPhone || cleanPhone.length < 9) {
+                    showToast("Weka namba sahihi ya simu.");
+                    return;
+                }
+                if (!password || password.length < 4) {
+                    showToast("Nenosiri liwe na angalau herufi 4.");
+                    return;
+                }
+
+                const existing = state.users[cleanPhone];
+
+                if (authMode === "register") {
+                    if (existing && existing.password) {
+                        showToast("Namba hii tayari imesajiliwa. Tumia 'Ingia'.");
+                        switchAuthMode("login");
+                        return;
+                    }
+                    const createdUser = {
+                        phone: cleanPhone,
+                        password,
+                        createdAt: Date.now(),
+                        subscription: existing && existing.subscription ? existing.subscription : null
+                    };
+                    state.users[cleanPhone] = createdUser;
+                    currentUserPhone = cleanPhone;
+                    localStorage.setItem(SESSION_PHONE_KEY, cleanPhone);
+                    syncRemotePath(`users/${cleanPhone}`, createdUser);
+
+                    updateAuthButtons();
+                    updateCountdownDisplays();
+                    renderBookingCodes();
+                    if (adminUnlocked) renderAdminUsers();
+                    runRegistrationCelebration();
+                    showToast("Karibu BONGOTIPS! Usajili umekamilika.");
+                    setTimeout(() => {
+                        closeAuthModal();
+                    }, 1250);
+                } else {
+                    if (!existing) {
+                        showToast("Akaunti haijapatikana. Bofya 'Jisajili' kwanza.");
+                        return;
+                    }
+                    if (existing.password && existing.password !== password) {
+                        showToast("Nenosiri si sahihi.");
+                        return;
+                    }
+                    currentUserPhone = cleanPhone;
+                    localStorage.setItem(SESSION_PHONE_KEY, cleanPhone);
+                    updateAuthButtons();
+                    updateCountdownDisplays();
+                    renderBookingCodes();
+                    closeAuthModal();
+                    showToast("Umeingia kwenye akaunti yako.");
+                }
+            }
+
+            function logoutUser() {
+                currentUserPhone = "";
+                localStorage.removeItem(SESSION_PHONE_KEY);
+                updateAuthButtons();
+                updateCountdownDisplays();
+                renderBookingCodes();
+                showToast("Umetoka kwenye akaunti.");
+            }
+
+            function updateAuthButtons() {
+                const authBtn = document.getElementById("auth-open-btn");
+                const logoutBtn = document.getElementById("user-logout-btn");
+                if (currentUserPhone) {
+                    if (authBtn) authBtn.textContent = "👤 " + formatDisplayPhone(currentUserPhone);
+                    if (logoutBtn) logoutBtn.classList.remove("hidden");
+                } else {
+                    if (authBtn) authBtn.textContent = "Jisajili / Ingia";
+                    if (logoutBtn) logoutBtn.classList.add("hidden");
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               ADMIN DASHBOARD (PIN: 7262)
+               ----------------------------------------------------------------- */
+            function openAdminModal() {
+                document.getElementById("admin-modal").classList.remove("hidden");
+                if (adminUnlocked) {
+                    showAdminPanels();
+                } else {
+                    document.getElementById("admin-pin-gate").classList.remove("hidden");
+                    document.getElementById("admin-workspace").classList.add("hidden");
+                    setTimeout(() => {
+                        const pinField = document.getElementById("admin-pin-input");
+                        if (pinField) pinField.focus();
+                    }, 50);
+                }
+            }
+
+            function closeAdminModal() {
+                document.getElementById("admin-modal").classList.add("hidden");
+            }
+
+            function verifyAdminPin(event) {
+                event.preventDefault();
+                const pin = document.getElementById("admin-pin-input").value.trim();
+                if (pin !== ADMIN_PIN) {
+                    showToast("PIN si sahihi.");
+                    return;
+                }
+                adminUnlocked = true;
+                document.getElementById("admin-pin-input").value = "";
+                showAdminPanels();
+            }
+
+            function showAdminPanels() {
+                document.getElementById("admin-pin-gate").classList.add("hidden");
+                document.getElementById("admin-workspace").classList.remove("hidden");
+                switchAdminTab(activeAdminTab);
+            }
+
+            function switchAdminTab(tab) {
+                activeAdminTab = tab;
+                document.querySelectorAll(".admin-tab").forEach((btn) => {
+                    btn.classList.toggle("active", btn.getAttribute("data-admintab") === tab);
+                });
+                ["tipsters", "codes", "packages", "users"].forEach((name) => {
+                    const el = document.getElementById("admin-tab-" + name);
+                    if (el) el.classList.toggle("hidden", name !== tab);
+                });
+
+                if (tab === "tipsters") renderAdminTipsters();
+                if (tab === "codes") {
+                    fillCodeTipsterOptions();
+                    renderAdminCodes();
+                }
+                if (tab === "packages") fillPackagesAdminForm();
+                if (tab === "users") renderAdminUsers();
+            }
+
+            /* Admin: Tipsters */
+            function resetTipsterForm() {
+                document.getElementById("adm-tipster-id").value = "";
+                document.getElementById("adm-tipster-name").value = "";
+                document.getElementById("adm-tipster-photo").value = "";
+                document.getElementById("adm-tipster-rate").value = "";
+                document.getElementById("adm-tipster-focus").value = "";
+            }
+
+            function editTipster(id) {
+                const t = state.tipsters.find((item) => item.id === id);
+                if (!t) return;
+                document.getElementById("adm-tipster-id").value = t.id;
+                document.getElementById("adm-tipster-name").value = t.name || "";
+                document.getElementById("adm-tipster-photo").value = t.photo || "";
+                document.getElementById("adm-tipster-rate").value = t.rate != null ? t.rate : 0;
+                document.getElementById("adm-tipster-focus").value = t.focus || "";
+            }
+
+            function saveTipster(event) {
+                event.preventDefault();
+                const id = document.getElementById("adm-tipster-id").value.trim();
+                const name = document.getElementById("adm-tipster-name").value.trim();
+                const photo = document.getElementById("adm-tipster-photo").value.trim();
+                const rate = Math.max(0, Math.min(100, parseInt(document.getElementById("adm-tipster-rate").value, 10) || 0));
+                const focus = document.getElementById("adm-tipster-focus").value.trim();
+
+                if (!name) return;
+
+                if (id) {
+                    state.tipsters = state.tipsters.map((t) =>
+                        t.id === id ? { ...t, name, photo, rate, focus } : t
+                    );
+                } else {
+                    state.tipsters.push({
+                        id: "tip_" + Date.now(),
+                        name,
+                        photo,
+                        rate,
+                        focus
+                    });
+                }
+
+                syncRemotePath("tipsters", state.tipsters);
+                resetTipsterForm();
+                renderTipsters();
+                renderAdminTipsters();
+                fillCodeTipsterOptions();
+                showToast("Tipster amehifadhiwa.");
+            }
+
+            function deleteTipster(id) {
+                state.tipsters = state.tipsters.filter((t) => t.id !== id);
+                syncRemotePath("tipsters", state.tipsters);
+                renderTipsters();
+                renderAdminTipsters();
+                fillCodeTipsterOptions();
+                showToast("Tipster ameondolewa.");
+            }
+
+            function renderAdminTipsters() {
+                const list = document.getElementById("admin-tipsters-list");
+                if (!list) return;
+                if (!state.tipsters.length) {
+                    list.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Hakuna tipster.</div>`;
+                    return;
+                }
+                list.innerHTML = state.tipsters.map((t) => `
+                    <div class="admin-list-item">
+                        <div>
+                            <strong style="font-size:13px;">${escapeHtml(t.name)}</strong>
+                            <span class="badge badge-free" style="margin-left:6px;">${escapeHtml(String(t.rate))}%</span>
+                            ${t.focus ? `<div style="font-size:11px; color:var(--text-muted);">${escapeHtml(t.focus)}</div>` : ""}
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-ghost btn-sm" onclick="editTipster('${escapeJs(t.id)}')">Hariri</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTipster('${escapeJs(t.id)}')">Futa</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            /* Admin: Code za Betslip */
+            function fillCodeTipsterOptions() {
+                const sel = document.getElementById("adm-code-tipster");
+                if (!sel) return;
+                sel.innerHTML = `<option value="">-- Chagua Tipster --</option>` + state.tipsters.map((t) =>
+                    `<option value="${escapeAttr(t.id)}">${escapeHtml(t.name)}</option>`
+                ).join("");
+            }
+
+            function resetCodeForm() {
+                document.getElementById("adm-code-id").value = "";
+                document.getElementById("adm-code-bookmaker").value = "";
+                document.getElementById("adm-code-value").value = "";
+                document.getElementById("adm-code-odds").value = "";
+                document.getElementById("adm-code-tier").value = "FREE";
+                document.getElementById("adm-code-status").value = "SUBIRI";
+            }
+
+            function editBookingCode(id) {
+                const c = state.codes.find((item) => item.id === id);
+                if (!c) return;
+                fillCodeTipsterOptions();
+                document.getElementById("adm-code-id").value = c.id;
+                document.getElementById("adm-code-bookmaker").value = c.bookmaker || "";
+                document.getElementById("adm-code-value").value = c.code || "";
+                document.getElementById("adm-code-odds").value = c.odds || "";
+                document.getElementById("adm-code-tipster").value = c.tipsterId || "";
+                document.getElementById("adm-code-tier").value = (c.tier || "FREE").toUpperCase();
+                document.getElementById("adm-code-status").value = (c.status || "SUBIRI").toUpperCase();
+            }
+
+            function saveBookingCode(event) {
+                event.preventDefault();
+                const id = document.getElementById("adm-code-id").value.trim();
+                const bookmaker = document.getElementById("adm-code-bookmaker").value.trim();
+                const code = document.getElementById("adm-code-value").value.trim();
+                const odds = document.getElementById("adm-code-odds").value.trim();
+                const tipsterId = document.getElementById("adm-code-tipster").value;
+                const tier = document.getElementById("adm-code-tier").value;
+                const status = document.getElementById("adm-code-status").value;
+
+                if (!bookmaker || !code) return;
+
+                if (id) {
+                    state.codes = state.codes.map((c) =>
+                        c.id === id ? { ...c, bookmaker, code, odds, tipsterId, tier, status } : c
+                    );
+                } else {
+                    state.codes.unshift({
+                        id: "code_" + Date.now(),
+                        bookmaker,
+                        code,
+                        odds,
+                        tipsterId,
+                        tier,
+                        status,
+                        createdAt: Date.now()
+                    });
+                }
+
+                syncRemotePath("codes", state.codes);
+                resetCodeForm();
+                renderBookingCodes();
+                renderTipsters();
+                renderAdminCodes();
+                showToast("Code imehifadhiwa.");
+            }
+
+            function setCodeOutcome(id, outcome) {
+                state.codes = state.codes.map((c) =>
+                    c.id === id ? { ...c, status: outcome } : c
+                );
+                syncRemotePath("codes", state.codes);
+                renderBookingCodes();
+                renderTipsters();
+                renderAdminCodes();
+                showToast("Hali ya code ni " + outcome);
+            }
+
+            function deleteBookingCode(id) {
+                state.codes = state.codes.filter((c) => c.id !== id);
+                syncRemotePath("codes", state.codes);
+                renderBookingCodes();
+                renderTipsters();
+                renderAdminCodes();
+                showToast("Code imeondolewa.");
+            }
+
+            function renderAdminCodes() {
+                const list = document.getElementById("admin-codes-list");
+                if (!list) return;
+                if (!state.codes.length) {
+                    list.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Hakuna code zilizowekwa.</div>`;
+                    return;
+                }
+                list.innerHTML = state.codes.map((c) => {
+                    const st = (c.status || "SUBIRI").toUpperCase();
+                    const stClass = st === "WON" ? "badge-won" : st === "LOST" ? "badge-lost" : "badge-subiri";
+                    return `
+                        <div class="admin-list-item">
+                            <div>
+                                <strong style="font-size:13px; color:#34d399;">${escapeHtml(c.code)}</strong>
+                                <span style="font-size:12px; color:var(--text-secondary);"> • ${escapeHtml(c.bookmaker)} • Odds ${escapeHtml(c.odds)}</span>
+                                <span class="badge ${(c.tier || "FREE") === "VIP" ? "badge-vip" : "badge-free"}" style="margin-left:6px;">${escapeHtml(c.tier || "FREE")}</span>
+                                <span class="badge ${stClass}" style="margin-left:4px;">${escapeHtml(st)}</span>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-emerald btn-sm" onclick="setCodeOutcome('${escapeJs(c.id)}', 'WON')">WON</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="setCodeOutcome('${escapeJs(c.id)}', 'LOST')">LOST</button>
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="setCodeOutcome('${escapeJs(c.id)}', 'SUBIRI')">SUBIRI</button>
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="editBookingCode('${escapeJs(c.id)}')">Hariri</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingCode('${escapeJs(c.id)}')">Futa</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            /* Admin: Vifurushi, Master Link, Per-Package Links & WhatsApp */
+            function fillPackagesAdminForm() {
+                document.getElementById("adm-master-link").value = state.packages.masterPaymentLink || "";
+                document.getElementById("adm-daily-price").value = state.packages.daily ? state.packages.daily.price : 1500;
+                document.getElementById("adm-daily-link").value = state.packages.daily ? state.packages.daily.paymentLink || "" : "";
+                document.getElementById("adm-weekly-price").value = state.packages.weekly ? state.packages.weekly.price : 5000;
+                document.getElementById("adm-weekly-link").value = state.packages.weekly ? state.packages.weekly.paymentLink || "" : "";
+                document.getElementById("adm-monthly-price").value = state.packages.monthly ? state.packages.monthly.price : 15000;
+                document.getElementById("adm-monthly-link").value = state.packages.monthly ? state.packages.monthly.paymentLink || "" : "";
+                document.getElementById("adm-wa-phone").value = state.packages.whatsappPhone || "";
+                document.getElementById("adm-wa-msg").value = state.packages.whatsappMessage || "";
+            }
+
+            function savePackagesConfig(event) {
+                event.preventDefault();
+                state.packages = {
+                    masterPaymentLink: document.getElementById("adm-master-link").value.trim(),
+                    daily: {
+                        price: Math.max(0, parseInt(document.getElementById("adm-daily-price").value, 10) || 0),
+                        paymentLink: document.getElementById("adm-daily-link").value.trim()
+                    },
+                    weekly: {
+                        price: Math.max(0, parseInt(document.getElementById("adm-weekly-price").value, 10) || 0),
+                        paymentLink: document.getElementById("adm-weekly-link").value.trim()
+                    },
+                    monthly: {
+                        price: Math.max(0, parseInt(document.getElementById("adm-monthly-price").value, 10) || 0),
+                        paymentLink: document.getElementById("adm-monthly-link").value.trim()
+                    },
+                    whatsappPhone: document.getElementById("adm-wa-phone").value.trim() || "255700000000",
+                    whatsappMessage: document.getElementById("adm-wa-msg").value.trim() || "Habari BONGOTIPS, nahitaji msaada."
+                };
+
+                syncRemotePath("packages", state.packages);
+                renderPackages();
+                updateWhatsAppLinks();
+                showToast("Mipangilio ya vifurushi, link na WhatsApp imehifadhiwa.");
+            }
+
+            /* Admin: Watumiaji */
+            function activateUserPackageByAdmin(phone, pkgKey) {
+                const clean = normalizePhone(phone);
+                const meta = PACKAGES_META[pkgKey] || PACKAGES_META.daily;
+                const now = Date.now();
+                const userObj = state.users[clean] || { phone: clean, password: "", createdAt: now };
+                const active = getSubscriptionInfo(clean);
+                const base = active ? active.expiresAt : now;
+
+                userObj.subscription = {
+                    packageKey: meta.key,
+                    packageName: meta.name,
+                    totalMs: meta.ms,
+                    expiresAt: base + meta.ms,
+                    updatedAt: now
+                };
+
+                state.users[clean] = userObj;
+                syncRemotePath(`users/${clean}`, userObj);
+                updateCountdownDisplays();
+                renderBookingCodes();
+                renderAdminUsers();
+                showToast(`${meta.short} imeongezwa kwa ${formatDisplayPhone(clean)}.`);
+            }
+
+            function renderAdminUsers() {
+                const list = document.getElementById("admin-users-list");
+                if (!list) return;
+                const keys = Object.keys(state.users || {});
+                if (!keys.length) {
+                    list.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Hakuna mtumiaji aliyejisajili bado.</div>`;
+                    return;
+                }
+
+                list.innerHTML = keys.map((phone) => {
+                    const u = state.users[phone] || {};
+                    const active = getSubscriptionInfo(phone);
+                    const regDate = formatDateShort(u.createdAt);
+                    const pkgLabel = active ? active.packageName : "Hakuna kifurushi";
+                    const remLabel = active ? formatDurationBreakdown(active.remainingMs).fullText : "0s 00m 00d 00s";
+
+                    return `
+                        <div class="admin-list-item">
+                            <div>
+                                <strong style="font-size:13px;">${escapeHtml(formatDisplayPhone(phone))}</strong>
+                                <span style="font-size:11px; color:var(--text-muted);"> • Amesajiliwa: ${escapeHtml(regDate)}</span>
+                                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">
+                                    Kifurushi: <strong>${escapeHtml(pkgLabel)}</strong> • Muda uliobaki: <strong style="color:#34d399;">${escapeHtml(remLabel)}</strong>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="activateUserPackageByAdmin('${escapeJs(phone)}', 'daily')">+Siku</button>
+                                <button type="button" class="btn btn-emerald btn-sm" onclick="activateUserPackageByAdmin('${escapeJs(phone)}', 'weekly')">+Wiki</button>
+                                <button type="button" class="btn btn-purple btn-sm" onclick="activateUserPackageByAdmin('${escapeJs(phone)}', 'monthly')">+Mwezi</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            /* -----------------------------------------------------------------
+               INIT & EXPORTS
+               ----------------------------------------------------------------- */
+            function renderAll() {
+                renderBookingCodes();
+                renderTipsters();
+                renderPackages();
+                updateWhatsAppLinks();
+                updateAuthButtons();
+                updateCountdownDisplays();
+                if (adminUnlocked) {
+                    renderAdminTipsters();
+                    renderAdminCodes();
+                    renderAdminUsers();
+                }
+            }
+
+            window.openAuthModal = openAuthModal;
+            window.closeAuthModal = closeAuthModal;
+            window.switchAuthMode = switchAuthMode;
+            window.handleAuthSubmit = handleAuthSubmit;
+            window.logoutUser = logoutUser;
+
+            window.setCodeFilter = setCodeFilter;
+            window.renderBookingCodes = renderBookingCodes;
+            window.copyCode = copyCode;
+            window.scrollToSection = scrollToSection;
+
+            window.openPackageModal = openPackageModal;
+            window.closePackageModal = closePackageModal;
+            window.activateSelectedPackageForUser = activateSelectedPackageForUser;
+
+            window.openAdminModal = openAdminModal;
+            window.closeAdminModal = closeAdminModal;
+            window.verifyAdminPin = verifyAdminPin;
+            window.switchAdminTab = switchAdminTab;
+            window.resetTipsterForm = resetTipsterForm;
+            window.editTipster = editTipster;
+            window.saveTipster = saveTipster;
+            window.deleteTipster = deleteTipster;
+            window.resetCodeForm = resetCodeForm;
+            window.editBookingCode = editBookingCode;
+            window.saveBookingCode = saveBookingCode;
+            window.setCodeOutcome = setCodeOutcome;
+            window.deleteBookingCode = deleteBookingCode;
+            window.savePackagesConfig = savePackagesConfig;
+            window.activateUserPackageByAdmin = activateUserPackageByAdmin;
+
+            window.addEventListener("DOMContentLoaded", function () {
+                const yr = document.getElementById("footer-year");
+                if (yr) yr.textContent = String(new Date().getFullYear());
+
+                loadFromLocal();
+                renderAll();
+                syncRemoteSilent();
+
+                setInterval(updateCountdownDisplays, 1000);
+                setInterval(syncRemoteSilent, 25000);
+            });
+        })();
+    </script>
+</body>
+</html>
